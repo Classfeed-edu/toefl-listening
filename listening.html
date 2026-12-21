@@ -11264,9 +11264,12 @@ function renderQ() {
       //  - Task 2/3/4(대화·공지·강의): 실제 시험처럼 질문이 화면에 인쇄되어야 함
       //    (이걸 감추면 학생이 "문제가 안 나온다"고 신고함)
       //  유형 라벨은 힌트가 되므로 답 제출 후에만 노출
+      // Task 1: 풀 때는 문장을 숨기고 선택지만 보여 줌. 답을 확인한 뒤에만 들은 문장을 보여 줌 (12/21 선생님 지시)
       const stemHtml = gAnswered
-        ? `<div class="q-type">${gq.type}</div><div class="q-stem">Q${gi+1}. ${gq.stem}</div>`
-        : `<div class="q-stem">Q${gi+1}. ${gq.stem}</div>`;
+        ? `<div class="q-type">${gq.type}</div><div class="q-stem">Q${gi+1}. ${isTask1 ? '<span style="font-size:.8em;color:#888">들은 문장: </span>' : ''}${gq.stem}</div>`
+        : (isTask1
+            ? `<div class="q-stem">Q${gi+1}. Choose the best response.</div>`
+            : `<div class="q-stem">Q${gi+1}. ${gq.stem}</div>`);
 
       const choicesHtml = '<div class="choices">' + gq.choices.map((c, ci) => {
         let cls = '';
