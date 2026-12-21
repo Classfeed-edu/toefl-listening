@@ -11236,7 +11236,7 @@ function renderQ() {
       ${extraBtn}
     </div>
     ${audioHtml}
-    ${phase !== 'listening' && p.script ? `
+    ${groupAnswered && p.script ? `
       <button class="audio-ctrl-btn" style="margin-top:10px" onclick="toggleScript(this)">📄 스크립트 보기</button>
       <div class="script-text" style="display:none">${p.script.replace(/\n/g,'<br>')}</div>
       ${p.analysis && groupAnswered ? `<button class="audio-ctrl-btn" style="margin-top:10px" onclick="const e=this.nextElementSibling;e.style.display=e.style.display==='none'?'block':'none'">📝 분석 보기 (흐름·시그널·노트)</button><div class="script-text hkana" style="display:none">${p.analysis}</div>` : ''}
